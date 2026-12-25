@@ -6,7 +6,7 @@ This directory contains the archived inference code, task prompts and scoring fu
 
 ## Setup
 
-Use separate environments for [TRIDENT feature extraction](../docs/features.md), the vLLM server and the inference client. Obtain the model weights and datasets from their providers. The archive contains code only.
+The [quickstart](../README.md#quickstart) includes the download links, environment creation commands and automatic path setup. The examples below show the equivalent manual settings for custom layouts. Use separate environments for [TRIDENT feature extraction](../docs/features.md), the vLLM server and the inference client.
 
 **Server.** The experiments used vLLM 0.19.0 to serve [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B). In a dedicated server environment, start an OpenAI-compatible endpoint on a GPU with sufficient memory.
 
@@ -21,7 +21,7 @@ CUDA_VISIBLE_DEVICES=0 python -m vllm.entrypoints.openai.api_server \
 ```bash
 python -m pip install -r original/requirements.txt
 export CUDA_VISIBLE_DEVICES=1
-export PATHO_R1_CKPT=/models/Patho-R1-7B
+export PATHO_R1_CKPT=WenchuanZhang/Patho-R1-7B
 export PLIP_CKPT=vinid/plip
 export VLLM_URL=http://127.0.0.1:8100/v1
 export QWEN35_MODEL=Qwen/Qwen3.5-4B
@@ -99,7 +99,21 @@ Some of these prompts use cohort frequencies and default answers. In particular,
 
 ## Evaluation
 
-**WSI-VQA.** To score saved outputs without repeating inference, use the two directories from the same experiment.
+Score saved predictions on CPU from the repository root. If you already have the [client environment](../README.md#prepare-the-client), activate it and skip the installation below. Otherwise, these packages cover both scoring commands.
+
+```bash
+conda create -y -n pathnav-eval python=3.9
+conda activate pathnav-eval
+python -m pip install Pillow==11.3.0 numpy==2.0.2 pycocotools==2.0.10 pycocoevalcap==1.2
+```
+
+Set `RESULTS_DIR` to the parent directory of your predictions. The examples use the default output layout.
+
+```bash
+export RESULTS_DIR="${RESULTS_DIR:-$PWD/outputs}"
+```
+
+**WSI-VQA.** Use the two directories from the same experiment in pass order.
 
 ```bash
 python original/scripts/ensemble_eval.py \
@@ -114,10 +128,10 @@ The original evaluator joins the two sets on their common questions. It expands 
 | [Original single run](scripts/eval_pathagent_metrics.py) | One archived run with embedded ground truth | Both types |
 | [Modular release](../scripts/eval_wsivqa.py) | Single run, optional annotation join | Open-ended only |
 
-**BCNB.** Use [letter-exact scoring](../scripts/eval_bcnb.py). The example is for a single shard. For several shards, pass the disjoint shard directories for the same run. The evaluator concatenates all records and does not deduplicate repeated predictions.
+**BCNB.** Use [letter-exact scoring](../scripts/eval_bcnb.py). Point `--questions_file` to the JSON produced by the [CSV converter](#slidebench-bcnb). You can omit that option if every prediction includes `ground_truth`. The example is for a single shard. For several shards, pass the disjoint shard directories for the same run. The evaluator concatenates all records and does not deduplicate repeated predictions.
 
 ```bash
-python scripts/eval_bcnb.py --questions_file "$QUESTIONS_FILE" \
+python scripts/eval_bcnb.py --questions_file "$PWD/annotations/BCNB_VQA_test.json" \
   --merge --label "PathNavigate BCNB" "$RESULTS_DIR/bcnb-1-shards/shard-0"
 ```
 

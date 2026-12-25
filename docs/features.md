@@ -2,20 +2,22 @@
 
 [PathNavigate](../README.md) / Feature extraction
 
-`FEATURE_DIR_5X` and `FEATURE_DIR_20X` point to folders of precomputed patch features. Each slide has one HDF5 file per magnification. You also need the original slide at inference time to read the selected tissue regions.
+`FEATURE_DIR_5X` and `FEATURE_DIR_20X` point to folders of precomputed patch features. Each slide has one HDF5 file per magnification. You also need the original slide at inference time to read the selected tissue regions. The [quickstart](../README.md#prepare-inputs) sets these paths automatically for the layout below.
 
 ## Extraction environment
 
 Use a separate Python 3.10 environment with CUDA-enabled PyTorch. Install OpenSlide and libvips for your platform. The batch runner, processor and patch encoder loader in the experiment checkout match [this TRIDENT revision](https://github.com/mahmoodlab/TRIDENT/tree/bb45da57d2927b9e70bb4f1383c3455e428febb7). From the PathNavigate root, install it outside this repository.
 
 ```bash
-export TRIDENT_DIR="$HOME/TRIDENT-pathnavigate"
+conda create -y -n pathnav-features python=3.10
+conda activate pathnav-features
+export TRIDENT_DIR="${TRIDENT_DIR:-$HOME/TRIDENT-pathnavigate}"
 git clone https://github.com/mahmoodlab/TRIDENT.git "$TRIDENT_DIR"
 git -C "$TRIDENT_DIR" checkout bb45da57d2927b9e70bb4f1383c3455e428febb7
 python -m pip install -e "$TRIDENT_DIR"
 ```
 
-Obtain access to [CONCH v1.5](https://huggingface.co/MahmoodLab/conchv1_5) and authenticate with Hugging Face in this environment. TRIDENT also needs its HEST segmentation weights. If you already have the CONCH vision weights, add `--checkpoint /path/to/pytorch_model_vision.bin` to the extraction command.
+Obtain access to [CONCH v1.5](https://huggingface.co/MahmoodLab/conchv1_5) and authenticate with Hugging Face in this environment. TRIDENT also needs its [HEST segmentation weights](https://huggingface.co/MahmoodLab/hest-tissue-seg). If you already have the CONCH vision weights, add `--checkpoint /path/to/pytorch_model_vision.bin` to the extraction command.
 
 ## Extract features
 
@@ -63,4 +65,4 @@ For an input named `1.jpg`, the two output files are
 
 The launcher checks the H5 files for every input slide and prints both feature paths. To repeat this check without loading a model, append `--check-only` to the same command. If a file is missing, inspect the TRIDENT logs under that scale's job directory. Check that the supplied slide list also covers your question IDs. The original inference code skips slides without 5× features.
 
-Continue to [WSI-VQA](../original/README.md#wsi-vqa) or [SlideBench-BCNB](../original/README.md#slidebench-bcnb). Use the directory containing the H5 files directly for each environment variable.
+Continue to [step 3 of the quickstart](../README.md#prepare-the-client). If you configure paths manually, use the directory containing the H5 files directly for each environment variable.
