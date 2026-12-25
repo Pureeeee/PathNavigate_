@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 296" width="1120" height="296" role="img" aria-labelledby="title desc">
+  <title id="title">PathNavigate · Accepted at NeurIPS 2026</title>
+  <desc id="desc">A path crosses selected tiles on a low-power slide. A circular inset magnifies the final region.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#101c37"/><stop offset="1" stop-color="#22264a"/>
+    </linearGradient>
+    <linearGradient id="tissue" x2=".9" y2=".5">
+      <stop stop-color="#a58ce0"/><stop offset=".6" stop-color="#ef9ec5"/><stop offset="1" stop-color="#ffccc7"/>
+    </linearGradient>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#b2b7ee" opacity=".24"/>
+    </pattern>
+    <pattern id="cells" width="42" height="37" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <path d="M-1 21 Q10 13 21 21 T43 21" fill="none" stroke="#e478a2" stroke-width="3" opacity=".56"/>
+      <ellipse cx="13" cy="9" rx="6" ry="3.2" fill="#613f89"/>
+      <ellipse cx="33" cy="6" rx="3" ry="4.6" fill="#a05aaa"/>
+      <ellipse cx="28" cy="25" rx="5.7" ry="3" fill="#623878" transform="rotate(-25 28 25)"/>
+      <circle cx="6" cy="29" r="3" fill="#a2539c"/>
+    </pattern>
+    <pattern id="tiles" width="33" height="33" patternUnits="userSpaceOnUse" x="568" y="17">
+      <rect width="33" height="33" fill="none" stroke="#1a2545" stroke-width="3"/>
+    </pattern>
+    <clipPath id="slide">
+      <path d="M579 124 Q589 71 649 70 C675 70 679 36 730 44 C783 54 823 23 853 75 C870 98 917 103 887 158 Q902 193 848 209 C798 234 791 265 738 238 Q714 230 671 245 C629 253 637 213 601 209 C564 201 551 163 579 124Z"/>
+    </clipPath>
+    <clipPath id="lens"><circle cx="975" cy="146" r="89"/></clipPath>
+  </defs>
+  <rect width="1120" height="296" rx="22" fill="url(#bg)"/>
+  <rect x="505" width="596" height="295" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="48" y="45" width="246" height="37" rx="18.5" fill="#92f1d5"/>
+    <text x="171" y="70" text-anchor="middle" font-size="19" font-weight="bold" fill="#101c37">NeurIPS 2026 · Accepted</text>
+    <text x="44" y="163" font-weight="bold" font-size="73" letter-spacing="-3.2" fill="#fff">Path<tspan fill="#99eddf">Navigate</tspan></text>
+    <text x="49" y="205" fill="#e1e6fa" font-size="24">Training-free whole-slide image VQA</text>
+    <g font-size="16" font-weight="bold" letter-spacing="2.5" fill="#c5cafa">
+      <text x="50" y="254">SCAN</text>
+      <text x="164" y="254">SEARCH</text>
+      <text x="303" y="254">READOUT</text>
+    </g>
+    <path d="M119 248h27m-6-6 6 6-6 6m115-6h27m-6-6 6 6-6 6" fill="none" stroke="#92f1d5" stroke-width="2"/>
+  </g>
+  <g clip-path="url(#slide)">
+    <rect x="550" y="32" width="370" height="230" fill="url(#tissue)"/>
+    <path d="M580 102 Q755 237 866 57 M607 216 Q679 70 817 105 M716 260 Q800 140 900 170" fill="none" stroke="#ffdae1" stroke-width="16" opacity=".5"/>
+    <rect x="550" y="32" width="370" height="230" fill="url(#cells)" opacity=".5"/>
+    <rect x="550" y="32" width="370" height="230" fill="url(#tiles)"/>
+  </g>
+  <g fill="#1b2648" stroke="#9af5e1" stroke-width="3">
+    <rect x="605" y="153" width="25" height="25" rx="4"/>
+    <rect x="671" y="87" width="25" height="25" rx="4"/>
+    <rect x="737" y="153" width="25" height="25" rx="4"/>
+    <rect x="803" y="87" width="25" height="25" rx="4"/>
+  </g>
+  <path d="m617.5 165.5 66-66 66 66 66-66" fill="none" stroke="#1b2648" stroke-width="6"/>
+  <path d="m617.5 165.5 66-66 66 66 66-66" fill="none" stroke="#9af5e1" stroke-width="3"/>
+  <g fill="#fff">
+    <circle cx="617.5" cy="165.5" r="4"/><circle cx="683.5" cy="99.5" r="4"/>
+    <circle cx="749.5" cy="165.5" r="4"/><circle cx="815.5" cy="99.5" r="4"/>
+  </g>
+  <path d="M828 87 946 55 M828 112 920 218" fill="none" stroke="#a9f4ed" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="975" cy="146" r="98" fill="#12203a" stroke="#92f1d5" stroke-width="2.5"/>
+  <g clip-path="url(#lens)">
+    <rect x="880" y="50" width="190" height="190" fill="#fcc3d3"/>
+    <path d="M860 180 Q939 50 1018 125 T1100 113 M907 240 Q1013 125 1078 207" stroke="#ee90b1" stroke-width="24" fill="none"/>
+    <circle cx="980" cy="155" r="28" fill="#fff2ea" stroke="#dd82bc" stroke-width="8"/>
+    <rect x="880" y="50" width="190" height="190" fill="url(#cells)" transform="rotate(-13 975 146)"/>
+  </g>
+  <g fill="#edf9ff" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="17" text-anchor="middle">
+    <text x="696" y="275">5×</text><text x="975" y="275">20×</text>
+  </g>
+</svg>
